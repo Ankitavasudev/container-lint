@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Ankitavasudev/container-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Ankitavasudev/container-lint/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Ankitavasudev/container-lint?logo=github)](https://github.com/Ankitavasudev/container-lint/releases)
-[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue?logo=python&logoColor=white)](https://github.com/Ankitavasudev/container-lint/blob/main/pyproject.toml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue?logo=python&logoColor=white)](https://github.com/Ankitavasudev/container-lint/blob/main/pyproject.toml)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 Lint Dockerfiles and `docker-compose.yml` files **without a Docker daemon**.
@@ -36,7 +36,7 @@ Every tagged release attaches a wheel and an sdist to the
 can pin an exact artifact instead of rebuilding from a git ref. `container-lint
 --version` prints the version that is actually installed.
 
-Python 3.9+ and `pyyaml` are the only requirements — no Docker daemon, no network.
+Python 3.10+ and `pyyaml` are the only requirements — no Docker daemon, no network.
 From a clone, `pip install .` does the same thing and keeps `examples/` around.
 
 ### Docker
