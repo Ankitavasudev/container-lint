@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "container-lint"
-version = "2.1.0"
+version = "2.2.0"
 description = "Lint Dockerfiles and docker-compose files without a Docker daemon"
 readme = "README.md"
 requires-python = ">=3.10"

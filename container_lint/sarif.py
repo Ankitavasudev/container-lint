@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from typing import Dict, Iterable, List
 
+from . import __version__
 from .linter import LintIssue
 
 SARIF_VERSION = "2.1.0"
@@ -53,7 +54,7 @@ def _location(issue: LintIssue) -> Dict:
     }
 
 
-def to_sarif(issues: Iterable[LintIssue], version: str = "2.1.0") -> Dict:
+def to_sarif(issues: Iterable[LintIssue], version: str = __version__) -> Dict:
     """Build a SARIF log. Line 0 (file-level findings) is reported as line 1."""
     issues = list(issues)
     return {
@@ -83,5 +84,5 @@ def to_sarif(issues: Iterable[LintIssue], version: str = "2.1.0") -> Dict:
     }
 
 
-def dumps(issues: Iterable[LintIssue], version: str = "2.1.0") -> str:
+def dumps(issues: Iterable[LintIssue], version: str = __version__) -> str:
     return json.dumps(to_sarif(issues, version), indent=2)

@@ -11,7 +11,7 @@ Lint Dockerfiles and `docker-compose.yml` files **without a Docker daemon**.
 Pure Python, one dependency (`pyyaml`), usable as a library or a CLI.
 
 ```bash
-pip install git+https://github.com/Ankitavasudev/container-lint@v2.1.0
+pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
 container-lint path/to/Dockerfile
 container-lint .                    # walk the tree for Dockerfiles + compose files
 container-lint Dockerfile --format json --fail-on error
@@ -25,10 +25,10 @@ Exit codes: `0` clean, `1` findings at or above `--fail-on` (default `warning`),
 
 ```bash
 # the wheel attached to the release tag: no build step, dependencies included
-pip install https://github.com/Ankitavasudev/container-lint/releases/download/v2.1.0/container_lint-2.1.0-py3-none-any.whl
+pip install https://github.com/Ankitavasudev/container-lint/releases/download/v2.2.0/container_lint-2.2.0-py3-none-any.whl
 
 # or install straight from the repository
-pip install git+https://github.com/Ankitavasudev/container-lint@v2.1.0
+pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
 ```
 
 Every tagged release attaches a wheel and an sdist to the
@@ -145,7 +145,7 @@ The repo is a composite action, so there is nothing to install:
 Security tab beside CodeQL:
 
 ```yaml
-- run: pip install git+https://github.com/Ankitavasudev/container-lint@v2.1.0
+- run: pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
 - run: container-lint . --format sarif > container-lint.sarif
 - uses: github/codeql-action/upload-sarif@v3
   with:
@@ -157,7 +157,7 @@ Security tab beside CodeQL:
 ```yaml
 repos:
   - repo: https://github.com/Ankitavasudev/container-lint
-    rev: v2.1.0
+    rev: v2.2.0
     hooks:
       - id: container-lint
 ```

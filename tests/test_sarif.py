@@ -2,6 +2,7 @@
 
 import json
 
+from container_lint import __version__
 from container_lint.linter import LintIssue
 from container_lint.sarif import SCHEMA, dumps, to_sarif
 
@@ -17,7 +18,7 @@ def test_log_has_the_required_sarif_shape():
     assert log["version"] == "2.1.0"
     run = log["runs"][0]
     assert run["tool"]["driver"]["name"] == "container-lint"
-    assert run["tool"]["driver"]["version"] == "2.1.0"
+    assert run["tool"]["driver"]["version"] == __version__
 
 
 def test_severities_map_to_sarif_levels():
