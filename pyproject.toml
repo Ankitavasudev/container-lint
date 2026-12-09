@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "container-lint"
+version = "2.1.0"
+description = "Lint Dockerfiles and docker-compose files without a Docker daemon"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ankita Salaria", email = "ankitasalaria21@gmail.com" }]
+keywords = ["docker", "dockerfile", "docker-compose", "lint", "linter", "hadolint", "sarif", "ci"]
+dependencies = ["pyyaml>=6.0"]
+
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: Flake8",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: System :: Software Distribution",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "flake8>=7.0", "build>=1.2"]
+
+[project.urls]
+Homepage = "https://ankitavasudev.github.io/container-lint/"
+Repository = "https://github.com/Ankitavasudev/container-lint"
+Issues = "https://github.com/Ankitavasudev/container-lint/issues"
+Changelog = "https://github.com/Ankitavasudev/container-lint/releases"
+
+[project.scripts]
+container-lint = "container_lint.cli:main"
+
+[tool.setuptools]
+packages = ["container_lint"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

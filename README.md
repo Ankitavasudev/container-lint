@@ -2,6 +2,11 @@
 
 [![Live demo](https://img.shields.io/badge/%E2%96%B6%20LIVE%20DEMO-container--lint-f0a020?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ankitavasudev.github.io/container-lint/)
 
+[![CI](https://github.com/Ankitavasudev/container-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/Ankitavasudev/container-lint/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Ankitavasudev/container-lint?logo=github)](https://github.com/Ankitavasudev/container-lint/releases)
+[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue?logo=python&logoColor=white)](https://github.com/Ankitavasudev/container-lint/blob/main/pyproject.toml)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 Lint Dockerfiles and `docker-compose.yml` files **without a Docker daemon**.
 Pure Python, one dependency (`pyyaml`), usable as a library or a CLI.
 
@@ -19,11 +24,32 @@ Exit codes: `0` clean, `1` findings at or above `--fail-on` (default `warning`),
 ## Install
 
 ```bash
+# the wheel attached to the release tag: no build step, dependencies included
+pip install https://github.com/Ankitavasudev/container-lint/releases/download/v2.1.0/container_lint-2.1.0-py3-none-any.whl
+
+# or install straight from the repository
 pip install git+https://github.com/Ankitavasudev/container-lint@v2.1.0
 ```
 
+Every tagged release attaches a wheel and an sdist to the
+[releases page](https://github.com/Ankitavasudev/container-lint/releases), so CI
+can pin an exact artifact instead of rebuilding from a git ref. `container-lint
+--version` prints the version that is actually installed.
+
 Python 3.9+ and `pyyaml` are the only requirements — no Docker daemon, no network.
 From a clone, `pip install .` does the same thing and keeps `examples/` around.
+
+### Docker
+
+If the runner has a container runtime but no Python, use the image:
+
+```bash
+docker build -t container-lint .
+docker run --rm -v "$PWD:/work" container-lint . --format sarif
+```
+
+The image ships no Docker CLI and mounts no daemon socket, because the linter
+never needs either.
 
 ## Rules
 
@@ -142,7 +168,7 @@ The hook only runs on `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml` and
 ## Development
 
 ```bash
-pip install -e . -r requirements-dev.txt
+pip install -e ".[dev]"
 python -m pytest -q
 ```
 

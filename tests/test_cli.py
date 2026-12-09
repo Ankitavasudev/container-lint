@@ -2,6 +2,9 @@
 
 import json
 
+import pytest
+
+from container_lint import __version__
 from container_lint.cli import main
 
 
@@ -134,6 +137,13 @@ def test_sarif_format_from_the_cli(tmp_path, capsys):
     assert payload["version"] == "2.1.0"
     assert payload["runs"][0]["results"]
     assert payload["runs"][0]["tool"]["driver"]["name"] == "container-lint"
+
+
+def test_version_flag_prints_the_installed_version(capsys):
+    with pytest.raises(SystemExit) as exit_info:
+        main(["--version"])
+    assert exit_info.value.code == 0
+    assert capsys.readouterr().out.strip() == f"container-lint {__version__}"
 
 
 def test_directory_scan_finds_the_same_files_pre_commit_does(tmp_path, capsys):

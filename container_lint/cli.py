@@ -104,6 +104,10 @@ def build_parser() -> argparse.ArgumentParser:
         "--fail-on", choices=["error", "warning", "info", "never"], default="warning",
         help="Lowest severity that makes the command exit non-zero (default: warning)",
     )
+    parser.add_argument(
+        "--version", action="version", version=f"container-lint {__version__}",
+        help="Print the installed version and exit",
+    )
     return parser
 
 
