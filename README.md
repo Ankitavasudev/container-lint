@@ -24,17 +24,29 @@ Exit codes: `0` clean, `1` findings at or above `--fail-on` (default `warning`),
 ## Install
 
 ```bash
-# the wheel attached to the release tag: no build step, dependencies included
-pip install https://github.com/Ankitavasudev/container-lint/releases/download/v2.2.0/container_lint-2.2.0-py3-none-any.whl
-
-# or install straight from the repository
-pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
+pip install container-lint
 ```
 
-Every tagged release attaches a wheel and an sdist to the
-[releases page](https://github.com/Ankitavasudev/container-lint/releases), so CI
-can pin an exact artifact instead of rebuilding from a git ref. `container-lint
---version` prints the version that is actually installed.
+That is the whole install: one pure-Python dependency (`pyyaml`), no Docker
+daemon, no network, Python 3.10+.
+
+Prefer a pinned artifact or no Python at all?
+
+```bash
+# the wheel attached to each release, for CI that pins exact artifacts
+pip install https://github.com/Ankitavasudev/container-lint/releases/download/v2.2.0/container_lint-2.2.0-py3-none-any.whl
+
+# or straight from the repository
+pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
+
+# or the published image (linux/amd64, linux/arm64)
+docker run --rm -v "$PWD:/work" ghcr.io/ankitavasudev/container-lint:latest .
+```
+
+`container-lint --version` prints the version that is actually installed.
+Releases are published to PyPI and GHCR by
+[`.github/workflows/publish.yml`](.github/workflows/publish.yml); the one-time
+setup is in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 Python 3.10+ and `pyyaml` are the only requirements — no Docker daemon, no network.
 From a clone, `pip install .` does the same thing and keeps `examples/` around.
