@@ -10,6 +10,8 @@
 Lint Dockerfiles and `docker-compose.yml` files **without a Docker daemon**.
 Pure Python, one dependency (`pyyaml`), usable as a library or a CLI.
 
+![container-lint demo](docs/demo.png)
+
 ```bash
 pip install git+https://github.com/Ankitavasudev/container-lint@v2.2.0
 container-lint path/to/Dockerfile
